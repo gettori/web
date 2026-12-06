@@ -127,12 +127,17 @@ While you edit, `Option+Enter` and `Cmd+Shift+Enter` do nothing, so the edit
 cannot be sent by accident. **Save** is greyed out while the message is empty;
 to get rid of a message, cancel and delete it instead.
 
-A message cannot be edited while it is on its way in as a steer, and you
-cannot edit while the draft is open in an editor tab (see
+The queue waits for the message you are editing. Messages ahead of it still
+go as turns end, but once it is next, it and the ones behind it stay put until
+you save or cancel.
+
+Editing a message that is on its way in as a steer calls the steer off, and
+the message stays in the queue where it was. You cannot edit while the draft
+is open in an editor tab (see
 [Open in editor](/docs/agents/composer/#write-a-long-prompt-in-the-editor)).
 
-If the message leaves the queue while you are editing it, because the turn
-ended and it was sent, or because you deleted it, the edit ends on its own.
+If the message leaves the queue while you are editing it, because its steer
+reached the agent first or because you deleted it, the edit ends on its own.
 What you typed is not thrown away:
 
 - If the composer was empty before the edit, your edited text stays in the

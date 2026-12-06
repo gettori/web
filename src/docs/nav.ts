@@ -31,6 +31,7 @@ export const NAV: NavGroup[] = [
       page("Chat", "agents/chat"),
       page("Starting a chat", "agents/starting-a-chat"),
       page("The composer", "agents/composer"),
+      page("Slash commands", "agents/slash-commands"),
       page("Steering and the queue", "agents/steering-and-the-queue"),
       page("Models, effort and modes", "agents/models-and-modes"),
       page("Permissions and questions", "agents/permissions-and-questions"),
