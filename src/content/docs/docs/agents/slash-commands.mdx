@@ -1,0 +1,77 @@
+---
+title: Slash commands
+description: Tori's own slash commands in a chat, how they sit beside the agent's, and which ones work on the phone.
+---
+
+import Aside from "../../../../components/docs/Aside.astro";
+
+Type `/` at the start of the composer and the list holds two kinds of
+command. The agent's own, such as `/compact` or your custom commands, go to
+the agent. Tori's own carry a **Tori** badge, and Tori runs them itself: they
+never reach the agent, and they never wait in the queue or go in as a steer,
+so they work in the middle of a turn too.
+
+Pick one from the list, or type it out and press `Enter`. Whatever follows
+the name is its argument, as in `/btw why is this slow` or `/copy 2`.
+
+## When a name is taken twice
+
+When Tori and the agent both have a command of the same name, Tori's wins:
+the agent's is left out of the list, and typing it runs Tori's. Claude's own
+`/mcp`, `/permissions` and `/memory`, for example, print text in a terminal,
+and Tori's open the matching panel instead.
+
+## Only where it can act
+
+A Tori command shows only in a chat where it can do something. `/fork` needs
+an agent that can fork and a chat with a turn, `/plan` an agent with a plan
+mode, and so on. One that does not apply to a chat is missing from its list
+rather than refusing when you run it. A side chat lists fewer of them, since
+it can change nothing.
+
+## The commands
+
+| Command | What it does | Shows in |
+| --- | --- | --- |
+| `/btw <question>` | Opens a [side chat](/docs/agents/side-chats/) and sends it the question, so the running turn never sees it | A chat with a turn, on an agent that has side chats |
+| `/fork`, also `/branch` | Forks this chat, keeping everything up to here. See [Rewind and fork](/docs/agents/rewind-and-fork/) | A chat with a turn, on an agent that can fork |
+| `/resume` | Opens Session History | Any chat but a side chat |
+| `/restart` | Restarts this chat's agent, keeping the conversation, its mode, model and the folders it was given | A started Claude chat |
+| `/chrome` | Opens the session menu at the **Chrome** switch. See [Claude in Chrome](/docs/agents/transcript/#claude-in-chrome) | A Claude chat on a claude.ai login |
+| `/mcp` | Opens **Session details** with the MCP servers, to sign in, reconnect or turn one off | A running Claude chat |
+| `/memory` | Opens **Session details** at Claude's memory files, each with **Open** | A Claude chat |
+| `/permissions`, also `/allowed-tools` | Opens Settings at Claude's **Permissions** | A Claude chat |
+| `/plugin`, also `/plugins` | Opens Settings at Claude's **Plugins** | A Claude chat |
+| `/hooks` | Opens Settings at Claude's **Hooks** | A Claude chat |
+| `/diff` | Shows what this session changed, as a diff | A started chat |
+| `/status` | Opens the session menu: the account, servers and usage | A started chat |
+| `/plan` | Switches to plan mode | A running chat whose agent has one |
+| `/add-dir [path]` | Gives this session another folder. With no path it asks for one; a relative path is read from the chat's folder | A started chat on an agent that takes extra folders |
+| `/copy [n]` | Copies the last reply, or the one `n` replies back | Any chat |
+| `/export` | Saves the conversation as Markdown, prompts and replies without the tool calls | A chat with a turn |
+
+`/restart` waits for a running turn: it says **This chat restarts when the
+current turn ends.** and restarts then. A message you queue meanwhile is
+still sent. A chat that has not run a turn yet starts fresh on the same
+session instead.
+
+Folders given with `/add-dir` are given again when the chat restarts, until
+Tori itself quits.
+
+## On the phone
+
+The [phone app](/docs/phone/using-the-phone-app/) lists four of them, with
+the same badge: `/btw`, `/fork`, `/status` and `/copy`. They run on the
+phone, before anything goes to the chat.
+
+- `/btw <question>` opens a side chat on the phone with the question, and
+  the running turn never sees it.
+- `/fork` forks the chat, as **Fork this chat** does.
+- `/status` shows a sheet with the agent, model, plan, how many MCP servers
+  the chat has, and its context use.
+- `/copy [n]` copies a reply to the phone's clipboard.
+
+<Aside type="note">
+The others, such as `/export` or `/permissions`, open something on the Mac,
+so the phone does not list them.
+</Aside>

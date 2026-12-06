@@ -173,14 +173,58 @@ Click a row to open it. Then:
 The actions that open something in a project need a project selected in the
 sidebar first; until then they say **Select a project first**.
 
-Tori lists the settings file but never edits it for you. Open it to change
-permissions or hooks by hand.
+Its permission rules can also be edited from the **Permissions** group below,
+and its hooks are listed under **Hooks**.
 
 ## Plugins
 
 For Claude, the **Plugins** group lists the plugins installed for each
 account, with their version and where they came from. A disabled plugin is
-marked **off**. Plugins are installed and removed with Claude's own commands.
+marked **off**. `/plugin` in a chat opens this group.
+
+- **Turn off** or **Turn on** a plugin for that account.
+- **Options** shows the plugin's own settings, with **Save**. A secret one
+  shows empty; leave it empty to keep what is set.
+- **Install** takes a name such as `plugin@marketplace`, from a marketplace
+  Claude already knows. Tori does not browse marketplaces.
+
+These run Claude's own `claude plugin` commands, at user scope, for the
+account whose tab is open. After each one, every open Claude chat reloads its
+plugins, so a plugin's commands show in its `/` list without a restart. Claude
+says changed options apply after a restart: `/restart` the chat to be sure.
+Removing a plugin is still Claude's own command.
+
+## Permissions
+
+For Claude, the **Permissions** group holds its **Allow**, **Ask** and
+**Deny** rules from all three of its settings files. Each rule has a chip for
+the file it is in:
+
+| Chip | File |
+| --- | --- |
+| **User** | `settings.json` in your Claude folder (the default account) |
+| **Project** | `.claude/settings.json` in the selected project |
+| **Local** | `.claude/settings.local.json` in the selected project |
+
+- **To allow**, **To ask** or **To deny** moves a rule to that list, in the
+  same file.
+- **Remove** takes it out.
+- To add one, type the rule, for example `Bash(npm test:*)`, pick the list
+  and the file, and click **Add**.
+
+An edit changes that one rule and leaves the rest of the file as it was. A
+file that is not valid JSON is left alone, and the group says so. Running
+chats follow a change from their next tool call, with no restart. A rule
+written elsewhere, such as an **always allow** picked on a permission prompt,
+shows here within two seconds. `/permissions` in a chat opens this group.
+
+## Hooks
+
+For Claude, the **Hooks** group lists the hooks in the same three files,
+grouped by event, such as `PreToolUse` or `Stop`. Each shows its command (or
+its prompt or URL), the matcher when it has one, its kind when it is not a
+command, and the file's chip. It is read-only: change hooks in the files.
+`/hooks` in a chat opens this group.
 
 ## Chat capabilities
 

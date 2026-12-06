@@ -363,6 +363,26 @@ history, and only on agents that can fork (Claude today).
 it. Once a chat has side chats, they are listed here to bring to the front,
 reopen or remove. See [Side chats](/docs/agents/side-chats/).
 
+### Claude in Chrome
+
+For a Claude chat on a claude.ai login, the menu has a **Chrome** switch.
+On, Claude can read and act in your own Chrome, signed in as you, through
+Claude's extension for Chrome. Flipping it restarts the chat, keeping the
+conversation, and sets **Let chats use Chrome** in Settings > Chat, so new
+chats follow it. `/chrome` opens the menu here.
+
+Beside the switch:
+
+| It says | Meaning |
+| --- | --- |
+| **Restarting** | The chat is restarting with the new setting |
+| **On from the next message** | Chrome was asked for, and the chat loads it with its next turn |
+| **On, needs the extension running** | Claude loaded its Chrome tools. A call still fails until the extension runs in Chrome |
+| **Not loaded, your organization may not allow it** | Chrome was asked for and Claude did not load it, which is what an organization that turns it off looks like |
+| **Off** | Not asked for |
+
+Side chats and background workers never get Chrome.
+
 ### Usage
 
 Two lines: **Last turn** with that turn's tokens and cost, and **This chat**
@@ -393,8 +413,27 @@ beside the menu.
   capabilities is what this agent can do in a Tori chat, such as rewind,
   steering, approvals, diffs, spending ceilings, subagents and attachments.
 
-A server that needs signing in is signed into from the agent's own interface;
-Tori shows the state but has no sign-in of its own.
+- **Memory**, for a Claude chat: the memory files that exist, with
+  **Open** to open each in the editor. **User** is `CLAUDE.md` in the
+  account's Claude folder, **Project** is `CLAUDE.md` or `.claude/CLAUDE.md`
+  in the chat's folder, **Local** is `CLAUDE.local.md` there, and **Auto
+  memory** is the `MEMORY.md` Claude keeps for the project. `/memory` opens
+  the details here.
+
+### Manage a running chat's MCP servers
+
+For a running Claude chat, the MCP list comes from the session itself while
+the details are open, so it also lists servers that are turned off (**Off**)
+and ones still starting (**Connecting**). Each server has:
+
+- **Sign in**, for one that needs it. It opens the sign-in page in your
+  browser.
+- **Reconnect**, to start it again, for example after it failed.
+- **Sign out**, for a server Claude signs into itself over HTTP or SSE.
+- **Turn off** or **Turn on**. Its tools leave or come back from the next
+  turn, and Claude remembers it for this project.
+
+**Refresh** asks the session again. `/mcp` opens the details at this list.
 
 ### Add an MCP server to the project
 
