@@ -234,14 +234,18 @@ The row menu:
 | Item | What it does |
 | --- | --- |
 | **Rename...** | Renames the chat. Before the first send it reads **Named from its first message** and does nothing |
-| **Delete chat** | Asks **Delete Plan a trip?**: **Its conversation and the files it made are removed. This cannot be undone.** **Delete chat** stops and deletes every session in the chat, then its folder with everything the agent wrote there |
+| **Delete chat** | Asks **Delete Plan a trip?**: **Its conversation and the files it made are removed. This cannot be undone.** **Delete chat** stops and deletes every session in the chat, then its folder with everything the agent wrote there. A chat that made [artifacts](/docs/agents/artifacts/#deleting-a-chat-or-a-space) adds how many stay, and **Delete chat and artifacts** to delete them too |
 
 ## Artifacts
 
 With a chat selected, the right panel has one mode, **Artifacts**: the files
-the chat produced and the files you gave it. Show or hide the panel as usual.
+the chat produced, the files you gave it, and its
+[artifacts](/docs/agents/artifacts/). Show or hide the panel as usual.
 
-The heading says how many there are. Below it, two groups:
+The heading says how many there are. **This chat** lists the artifacts the
+chat made and **Library** the rest of its space's or Home's, see
+[The Artifacts panel](/docs/agents/artifacts/#the-artifacts-panel). Between
+them, two groups of files:
 
 - **Made in this chat**: files the agent wrote to the chat's folder. The
   agent's own settings folder, `.claude`, and other names starting with a dot

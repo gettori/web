@@ -28,7 +28,9 @@ than `gh pr`, and `ask_create` to ask you. That keeps the sidebar, the
 project's setup command, approvals and checkpoints in step. It also says a
 refused tool is to be taken at its word, not worked around from the shell,
 and asks the main agent, never a subagent, to publish a plan of several steps
-with `plan_set` and keep it up to date.
+with `plan_set` and keep it up to date. A report or visual you ask for goes
+through `artifact_create`, unless you name a path or the file belongs in the
+project.
 Claude reads this; whether another agent does depends on the agent. It is
 guidance, not a lock: nothing stops an agent from running `git` itself.
 
@@ -89,6 +91,10 @@ included.
 | `checkpoints.list`, `checkpoint.diff`, `checkpoint.revert` | A session's per-turn checkpoints: list, diff, revert. `checkpoint.diff` with `why` also says who wrote each hunk | Everyone |
 | `provenance.hunks` | Who wrote each hunk of a file in a worktree: the turn, the tool call and the agent's words before it, or why nothing recorded can say | Everyone |
 | `ask.create` | Ask you a question in the calling chat and wait. A terminal tab or a shell outside Tori may only ask for an approval, which shows in the tab or in a dialog | Chat, worker; terminal and outside shell for an approval only |
+| `artifact.create` | Make an [artifact](/docs/agents/artifacts/): a `title`, a `kind` (`html` or `markdown`) and the whole `content`. Returns its id. Writes later in the same turn replace this version; a new turn makes a new one | Terminal tab, chat, worker |
+| `artifact.update` | Replace an artifact's whole content | Terminal tab, chat, worker |
+| `artifact.edit` | Change one part of an artifact: `old` must occur exactly once in its newest version | Terminal tab, chat, worker |
+| `artifact.read` | An artifact's newest content, title and version | Terminal tab, chat, worker |
 | `plan.set` | Show the calling chat's plan in its [plan card](/docs/agents/permissions-and-questions/#the-plan-above-the-composer): every step each call, pending, in progress or completed, replacing the last list. An empty list hides it. Refused outside a turn | Chat |
 | `ask.wait` | Wait for the answer to a question asked earlier | Everyone |
 | `ask.answer` | Answer another session's question on your behalf. A chat answers only for a session it owns, and a terminal tab answers none; a chat or terminal that may not answer sees the question without its id | Terminal tab, chat, phone, browser. Never an outside shell |

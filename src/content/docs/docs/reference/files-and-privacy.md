@@ -58,6 +58,7 @@ Everything Tori itself writes is a plain file, mostly under
 | `devices.json` | Paired phones (never the plaintext credential) |
 | `scratch/` | Untitled scratch buffers |
 | `attachments/` | Files you pasted or dropped into a chat, handed to the agent by path |
+| `artifacts/` | One folder per [artifact](/docs/agents/artifacts/#on-disk): its `meta.json` and a file per version. Kept when its chat, worktree or session is deleted |
 | `chats/` | One folder per [chat](/docs/workspace/home/#chats), where its sessions run and what its agent writes. Deleted with the chat |
 | `chat-queues/` | Each chat's queued messages, one file per session, removed when the queue empties or the session is deleted |
 | `stash.json` | Drafts stashed from the composer with `Cmd+S`, up to 20 |

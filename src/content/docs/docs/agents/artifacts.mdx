@@ -1,0 +1,141 @@
+---
+title: Artifacts
+description: Reports, charts and pages an agent makes for you, kept by Tori outside your project, previewed in a sandbox, versioned per turn and listed in a Library.
+---
+
+import Aside from "../../../../components/docs/Aside.astro";
+
+An artifact is a page or a document an agent makes for you rather than for
+your project: a report, a chart, a summary, a small tool you asked for. It is
+one HTML page or one Markdown file. Tori keeps it in its own folder, not in
+your repository, so it stays when the chat, the worktree or the session that
+made it is gone.
+
+## How an agent makes one
+
+Agents make artifacts through four tools on
+[Tori's MCP server](/docs/automation/mcp-server/):
+
+| Tool | What it does |
+| --- | --- |
+| `artifact_create` | Makes an artifact from a `title`, a `kind` (`html` or `markdown`) and the whole `content`, and returns its id |
+| `artifact_update` | Replaces an artifact's whole content |
+| `artifact_edit` | Changes one part: `old` must occur exactly once in the newest version, and `new` replaces it |
+| `artifact_read` | The newest content, title and version |
+
+An HTML artifact is one self contained page: its scripts and styles inline,
+with libraries and fonts linked from a CDN if it needs them.
+
+The server tells every agent, as it connects, that an artifact, report or
+visual you ask for goes through `artifact_create`, unless you name a path or
+the file belongs in the project, which it writes as usual. That is guidance,
+not a lock. Ask for "a chart of this in a file called chart.html" and the agent
+writes `chart.html` in the project.
+
+Only an agent Tori runs can make one: a chat, an agent session in a terminal
+tab, or a worker another session spawned. An artifact records the session that
+made it, so a shell outside Tori is refused.
+
+## Versions
+
+An artifact keeps one version per turn. Every write in the same turn replaces
+that turn's version; the first write after your next message starts a new
+one. Each version keeps your message that started its turn, cut to 400
+characters, as its prompt.
+
+Tori reads the turn from the session's transcript. When it cannot, each write
+makes a new version with no prompt.
+
+## The tab
+
+When a chat or a terminal session makes an artifact in the folder you have
+open, it opens as a tab beside the chat. A worker's artifact never opens on
+its own; find it in the [Library](#the-artifacts-panel).
+
+The tab shows the artifact's title and its version, such as **v3**, and
+follows the newest version: each write redraws it.
+
+- **HTML** runs in a sandboxed frame. Its scripts run, and it can load
+  scripts, styles, fonts and images over `https`, and fetch from `https`.
+  It cannot read any file on your Mac, cannot reach Tori, and cannot reach the
+  rest of the window. A link opens in your default browser.
+- **Markdown** renders the way a [Markdown preview](/docs/editor/editor/#previews) does.
+
+<Aside type="note" title="What the sandbox stops">
+
+An artifact can send its own content to a site it loads from, because it may
+use the network. It cannot read anything else: no local files, no images from
+your disk, no other tab and no Tori command.
+
+</Aside>
+
+## Where an artifact is listed
+
+Each artifact belongs to one place, decided when it is made:
+
+- Made in a project or any of its worktrees: that project.
+- Made in a chat in a space: that [space](/docs/workspace/spaces/).
+- Made in a [Home](/docs/workspace/home/) chat, or anywhere else: Home.
+
+Regrouping your spaces never moves an artifact's files.
+
+## The Artifacts panel
+
+**Artifacts** is a panel in the [right panel](/docs/workspace/panes-and-tabs/#the-right-panel)
+for a project, and the right panel's only mode for a chat. The heading says how
+many artifacts and files it lists. Its groups:
+
+| Group | What it lists |
+| --- | --- |
+| **This chat** or **This session** | Artifacts the selected chat, or the selected session in a project, made |
+| **Made in this chat**, **Added by you** | A chat's own files and attachments, see [Home's Artifacts](/docs/workspace/home/#artifacts) |
+| **Library** | Every other artifact of the project, or of the chat's space or Home |
+| **From removed spaces and projects** | In Home only: artifacts whose space or project no longer exists |
+
+Each row shows the title, **HTML** or **Markdown**, how many versions, and when
+it last changed, the way a chat row does: **now**, **2h**, **Yesterday**, a
+weekday, then a date. Click a row to open its tab.
+
+A Library row also says where it came from:
+
+- **From** and the chat's name, or the agent, model and branch of a session:
+  click it to go to that chat or session.
+- The agent, model and branch with **source deleted** when the chat or session
+  is gone.
+- The agent, model and branch alone when Tori never recorded a chat or a
+  session for it.
+
+The **...** at the end of a row opens its menu:
+
+| Item | What it does |
+| --- | --- |
+| **Versions** | Every version, newest first, named by its prompt, such as **v2: make it blue**. A version with none reads **No prompt kept**. Picking one opens a tab that stays on that version, named with it, such as **Sales chart v1** |
+| **Rename** | Asks **Rename artifact** with the current title |
+| **Delete** | Asks **Delete "Sales chart"?**: **All 3 versions are deleted from Tori, and an open tab of it stops showing.** |
+
+With nothing to list in a project, the panel says **Nothing here yet**:
+**Artifacts an agent makes for this project show up here.**
+
+## Deleting a chat or a space
+
+Deleting a [chat](/docs/workspace/home/#the-chat-row) that made artifacts adds
+to its confirmation, for example, **Its 2 artifacts stay in the Library, with
+the prompts that made them.** **Delete chat** keeps them; **Delete chat and
+artifacts** deletes them with the chat.
+
+Deleting a [space](/docs/workspace/spaces/#delete-a-space) with artifacts adds
+an **Artifacts** section to its confirmation: **They stay in the Library under
+Home, with the prompts that made them, unless you delete them too.** Tick
+**Delete its 2 artifacts too** to delete them with the space. Kept, they show
+in Home under **From removed spaces and projects**.
+
+If Tori cannot list the artifacts, either confirmation says so and keeps them.
+
+Removing a worktree, a session, a project or a folder never deletes an
+artifact.
+
+## On disk
+
+Each artifact is a folder under `~/.config/tori/artifacts/`, named by its id:
+`meta.json`, holding its title, place, source and versions, and one file per
+version, `v1.html`, `v2.html` and so on (`.md` for Markdown).

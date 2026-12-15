@@ -41,6 +41,7 @@ export const NAV: NavGroup[] = [
       page("Chats that work together", "agents/related-chats"),
       page("Rewind and fork", "agents/rewind-and-fork"),
       page("Side chats", "agents/side-chats"),
+      page("Artifacts", "agents/artifacts"),
       page("Limits and spending", "agents/limits-and-spending"),
       page("What work costs", "agents/what-work-costs"),
       page("Accounts and usage", "agents/accounts-and-usage"),
