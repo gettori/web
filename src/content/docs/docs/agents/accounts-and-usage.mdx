@@ -1,6 +1,6 @@
 ---
 title: Accounts and usage
-description: Sign in to an agent more than once, pick which account each chat runs on, watch every account's quota, and limit a project to the agents and accounts you choose.
+description: Sign in to an agent more than once, pick which account each chat runs on, watch every account's quota, and limit a project or a space to the agents and accounts you choose.
 ---
 
 import Aside from "../../../../components/docs/Aside.astro";
@@ -257,11 +257,56 @@ repository only ever runs on that client's login.
 From then on, any other agent or account is refused before a session starts
 or resumes in that project. It is left out of the model palette for new chats,
 greyed in the launch menu with **Not allowed in this project**, and a chat
-that names it says why on its composer bar.
+that names it says why on its composer bar, such as **Codex is not allowed in
+this project**.
 
 The rule belongs to the folder, so every worktree under the repository follows
 it, and a repository nested inside another project uses its own rule. A project
 with **Every agent** allows everything you have turned on.
+
+The rule holds whoever starts the session, not only you: a chat or script
+starting one with `session_spawn`, an [autopilot](/docs/automation/autopilot/)
+worker, a chat from your phone, and a
+[second opinion](/docs/git/second-opinion/#pick-the-reviewer) are refused the
+same way. A chat that starts another without naming an agent passes on its own
+agent and account; where the rule leaves those out, the new session starts on
+one the rule allows instead of failing. An autopilot worker that is refused
+tells its runner to stop and tell you rather than try another agent.
+
+### Limiting a whole space
+
+A space can have a rule too. It covers the space's
+[chats](/docs/workspace/spaces/#chats-in-a-space) and every project in it that
+has no rule of its own.
+
+<Steps>
+
+1. Open the space menu (the **...** by the heading, or right-click a tile),
+   choose **Space settings...** and pick **Agents**.
+2. Under **Allowed agents**, switch from **Every agent** to **Only
+   selected**.
+3. Tick the agent and account pairs the space may use.
+4. Click **Save**. While the ticks are unsaved, **Agents** carries a gold dot
+   in the rail.
+
+</Steps>
+
+A project in that space then shows **Same as space** where it would show
+**Every agent**, with **Follows the work space: Claude / hooli.** under it, and
+the line beside **Save** says **Same as the work space**. Switch the project to
+**Only selected** to give it its own list, picked from every agent you have
+turned on, not only the space's; that list replaces the space's rule for the
+project. A refusal says which rule refused, such as **Codex is not allowed in
+the work space**.
+
+Home has no **Agents** section: its chats and projects follow only the agents
+you turned on in Settings > Agents.
+
+When you [move a project](/docs/workspace/spaces/#move-a-project-into-a-space)
+that follows its space's rule into another space, the move dialog says what
+changes, such as **Allowed agents change: Claude now, Codex in ops.** A project
+with its own rule keeps it. [Deleting a space](/docs/workspace/spaces/#delete-a-space)
+forgets its rule and those of the projects in it.
 
 <Aside type="tip" title="One space per client">
 

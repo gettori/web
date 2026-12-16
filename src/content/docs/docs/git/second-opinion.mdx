@@ -73,6 +73,16 @@ project:
   same agent. If it is turned off later, Tori refuses and says it is not
   available.
 
+A reviewer must be one the project's
+[allowed agents](/docs/agents/accounts-and-usage/#limiting-agents-per-project)
+allow, or its space's when the project has no rule of its own. The default
+skips the ones left out, and says **No other agent with a read-only mode is
+enabled and allowed here, so nobody can give a second opinion.** when none is
+left. A picked reviewer that is left out is refused with the reason, such as
+**Codex is not allowed in the work space, so it can't give second opinions
+here**, and the list offers only the allowed ones, plus the one already
+picked.
+
 There is no picker per run. Change the setting to change the reviewer.
 
 ## The findings

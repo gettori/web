@@ -106,7 +106,9 @@ A space has chats of its own, which work exactly like
 [Home's chats](/docs/workspace/home/#chats) and list under its **Chats**
 heading. `Cmd+N`, the **+** on the **Chats** heading and **New chat** in the
 space menu all start one in the space on screen. **Send to a new chat** in a
-space's chat starts the new one in the same space.
+space's chat starts the new one in the same space. They run only on the
+agents the space allows, when it
+[limits them](/docs/agents/accounts-and-usage/#limiting-a-whole-space).
 
 A space's chats live in their own folder under `~/.config/tori/chats/`, named
 after the space. When a space's folder is renamed outside Tori, its chats
@@ -202,6 +204,10 @@ their folders go with the space.
 When the space has [artifacts](/docs/agents/artifacts/), an **Artifacts**
 section says they stay in the Library under Home. Tick **Delete its 2
 artifacts too** to delete them with the space.
+
+The space's [allowed agents](/docs/agents/accounts-and-usage/#limiting-a-whole-space),
+and those of the projects in it, are forgotten with it, so a space or project
+made again with the same name starts without a rule.
 
 ## Projects
 
@@ -337,6 +343,12 @@ clone with its branch, remote and worktrees, or a bare repository with its
 worktrees. **Name in the space** is filled in from the folder's name. Under it,
 always: **Anything outside Tori that points at the old path stops working, and
 agent history stays under the old path.** Click **Move**.
+
+A project with no [allowed agents](/docs/agents/accounts-and-usage/#limiting-a-whole-space)
+of its own follows its space's, so a move can change what it may run on. When
+the two spaces allow different agents, the dialog says so above that line,
+such as **Allowed agents change: Claude now, Codex in ops.** A project with
+its own rule keeps it.
 
 For an ordinary clone, **Convert to worktree layout** is ticked by default. It
 turns the clone into a **Bare** project once it has moved, with two worktrees:
